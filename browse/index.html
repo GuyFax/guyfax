@@ -13,9 +13,9 @@
 <header class="wrap"><a class="brand" href="/guyfax/">GuyFax</a><nav><a href="/guyfax/profile/">My profile</a><a href="/guyfax/account/">Account</a></nav></header>
 <main class="wrap"><h1>Browse profiles</h1><p class="sub">Discover people on GuyFax.</p><p id="status" class="notice" role="status" aria-live="polite">Checking sign-in…</p><section id="grid" class="grid" aria-label="Profiles"></section></main>
 <footer class="wrap"><a href="mailto:guyfaxofficial@gmail.com">guyfaxofficial@gmail.com</a></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2?v=20261219-2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2?v=20261219-3"></script>
 <script>
-const db=supabase.createClient('https://ktglswjyyydlkcfrxych.supabase.co','sb_publishable_5te58p5S7C8PSQDc3bQ2iQ_rzx8ATt'),bucket='profile-photos',status=document.querySelector('#status'),grid=document.querySelector('#grid');
+const db=supabase.createClient('https://ktglswjyyydlkcfrxych.supabase.co','sb_publishable_5te58p5S7C8PSQDc3bQ2iQ_rzx8ATtR'),bucket='profile-photos',status=document.querySelector('#status'),grid=document.querySelector('#grid');
 const setupMessage='Profile browsing needs the additional Supabase setup. Run supabase/profiles-public.sql in the project SQL Editor, then reload.';
 function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
 function setStatus(message,isError=false){status.hidden=false;status.className=isError?'notice error':'notice';status.textContent=message}
