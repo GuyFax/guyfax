@@ -10,8 +10,8 @@ document.querySelectorAll('.steps li,.review-format-grid>div,section.panel,.deck
 
 /* swipe marks and match celebration */
 window.gfMark=(yes)=>{const m=document.createElement('div');m.className='gf-mark '+(yes?'yes':'no');m.setAttribute('role','status');m.setAttribute('aria-label',yes?'Liked':'Passed');m.textContent=yes?'\u2713':'\u2715';document.body.appendChild(m);setTimeout(()=>m.remove(),750)};
-window.gfMatch=(name)=>{document.querySelector('.gf-match')?.remove();const o=document.createElement('div');o.className='gf-match';o.setAttribute('role','dialog');o.setAttribute('aria-label',"It's a match");
-const h=document.createElement('h2');h.textContent="It's a match!";const p=document.createElement('p');p.textContent=name?'You and '+name+' like each other.':'You like each other.';const b=document.createElement('button');b.type='button';b.textContent='Keep swiping';b.onclick=()=>o.remove();o.append(h,p,b);
+window.gfMatch=(name,id)=>{document.querySelector('.gf-match')?.remove();const o=document.createElement('div');o.className='gf-match';o.setAttribute('role','dialog');o.setAttribute('aria-label',"It's a match");
+const h=document.createElement('h2');h.textContent="It's a match!";const p=document.createElement('p');p.textContent=name?'You and '+name+' like each other.':'You like each other.';const b=document.createElement('button');b.type='button';b.textContent='Keep swiping';b.onclick=()=>o.remove();o.append(h,p);if(id){const a=document.createElement('a');a.className='button gf-say';a.href='/matches/?with='+encodeURIComponent(id);a.textContent='Send a message';o.appendChild(a)}o.append(b);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const colors=['#ffffff','#f3c6d3','#e88aa5'];for(let n=0;n<90;n++){const c=document.createElement('i');c.textContent='\u2665';c.setAttribute('aria-hidden','true');c.style.cssText=`left:${Math.random()*100}%;color:${colors[n%colors.length]};font-size:${10+Math.random()*24}px;animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*1.5}s;--dx:${(Math.random()-.5)*160}px;--r:${(Math.random()-.5)*720}deg`;o.appendChild(c)}}
 document.body.appendChild(o);b.focus()};
 /* tappable choices instead of dropdowns on profile setup */
@@ -20,7 +20,7 @@ if(document.querySelector('body.gf-setup')){document.querySelectorAll('#profile 
 sel.classList.add('gf-hidden-select');sel.tabIndex=-1;sel.after(box);paint();new MutationObserver(paint).observe(sel,{attributes:true});const step=sel.closest('.step');if(step)new MutationObserver(paint).observe(step,{attributes:true,attributeFilter:['hidden']});sel.addEventListener('change',paint)})}
 
 /* full profile you can scroll, opened from a swipe card */
-window.gfProfile=(p,photos,like,pass)=>{const mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+window.gfProfile=(p,photos,like,pass,db)=>{const mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
 const o=mk('div','gf-sheet'),scroll=mk('div','gf-sheet-scroll'),bar=mk('div','gf-sheet-bar'),back=document.activeElement;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',(p.name||'Member')+' profile');
 const close=()=>{o.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',esc);back&&back.focus&&back.focus()};const esc=e=>{if(e.key==='Escape')close()};
 const x=mk('button','gf-sheet-close','\u2193');x.type='button';x.setAttribute('aria-label','Close profile');x.onclick=close;
@@ -33,5 +33,18 @@ if(good[1])scroll.append(photo(good[1],1));
 if(p.gender)block('Gender',mk('p','',p.gender.charAt(0).toUpperCase()+p.gender.slice(1)));
 const wants=(Array.isArray(p.looking_for)?p.looking_for:[]).filter(v=>v!=='prefer_not_to_answer');if(wants.length){const t=mk('div','tags');wants.forEach(v=>t.append(mk('span','tag',v)));block('Looking for',t)}
 good.slice(2).forEach((u,i)=>scroll.append(photo(u,i+2)));
+if(db&&p.user_id){const spot=mk('div'),safe=mk('button','gf-safety','Block or report');safe.type='button';safe.onclick=()=>gfSafety(db,p.user_id,p.name,()=>location.reload());scroll.append(spot,safe);
+db.from('profile_prompts').select('prompts').eq('user_id',p.user_id).maybeSingle().then(({data})=>{for(const[k,t]of GF_PROMPTS){const v=data?.prompts?.[k];if(typeof v==='string'&&v){const c=mk('section','gf-sheet-block');c.append(mk('h3','',t),mk('p','',v));spot.append(c)}}},()=>{})}
 [['\u2715','gf-no','Pass',pass],['\u2713','gf-yes','Like',like]].forEach(([t,c,l,fn])=>{const b=mk('button',c,t);b.type='button';b.setAttribute('aria-label',l);b.onclick=()=>{close();fn&&fn()};bar.append(b)});
 o.append(x,scroll,bar);document.body.appendChild(o);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',esc);x.focus()};
+
+window.GF_PROMPTS=[['green_flag','My green flag is\u2026'],['perfect_date','A perfect first date is\u2026'],['looking_for_someone','I\u2019m looking for someone who\u2026'],['dealbreaker','My dealbreaker is\u2026'],['disagreements','How I handle disagreements\u2026']];
+/* block and report */
+window.gfSafety=(db,id,name,done)=>{const mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};const o=mk('div','gf-modal'),box=mk('div','gf-box');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Block or report');
+const sel=mk('select');sel.setAttribute('aria-label','Reason');['Fake profile','Harassment or threats','Inappropriate photos or messages','Scam or spam','May be under 18','Something else'].forEach(r=>sel.append(mk('option','',r)));const note=mk('textarea');note.maxLength=1000;note.placeholder='What happened? (optional)';note.setAttribute('aria-label','Details');const msg=mk('p','muted');msg.setAttribute('role','status');
+const rep=mk('button','','Send report'),block=mk('button','gf-danger','Block '+(name||'this person')),no=mk('button','secondary','Close');[rep,block,no].forEach(b=>b.type='button');
+rep.onclick=async()=>{rep.disabled=true;let ok=false;try{ok=!(await db.from('reports').insert({reported:id,reason:sel.value,details:note.value.trim()})).error}catch(_){}msg.textContent=ok?'Report sent. You can also block them.':'Could not send. Email guyfaxofficial@gmail.com.';rep.disabled=ok};
+let sure=false;block.onclick=async()=>{if(!sure){sure=true;block.textContent='Tap again to block';return}const{data}=await db.auth.getUser();const{error}=await db.from('blocks').insert({blocker:data?.user?.id,blocked:id});if(error&&error.code!=='23505'){msg.textContent='Could not block. Please try again.';return}o.remove();done&&done()};
+no.onclick=()=>o.remove();box.append(mk('h2','','Block or report'),sel,note,rep,block,no,msg);o.append(box);document.body.appendChild(o);sel.focus()};
+/* rotating slogans */
+(()=>{const el=document.getElementById('gf-slogan');if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const list=['Know the flags before the first date.','Swipe smart. Date safe.','Where nice guys get noticed.'];let i=0;setInterval(()=>{i=(i+1)%list.length;el.textContent=list[i];el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],450)},3500)})();
