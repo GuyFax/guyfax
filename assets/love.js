@@ -7,3 +7,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('button,.signup-butto
 if('IntersectionObserver'in window){const seen=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.add('gf-in');seen.unobserve(x.target);setTimeout(()=>x.target.classList.remove('gf-pop','gf-in'),900)}}),{threshold:.08});
 document.querySelectorAll('.steps li,.review-format-grid>div,section.panel,.deck-shell').forEach(el=>{el.classList.add('gf-pop');seen.observe(el)})}
 })();
+
+/* swipe marks and match celebration */
+window.gfMark=(yes)=>{const m=document.createElement('div');m.className='gf-mark '+(yes?'yes':'no');m.setAttribute('role','status');m.setAttribute('aria-label',yes?'Liked':'Passed');m.textContent=yes?'\u2713':'\u2715';document.body.appendChild(m);setTimeout(()=>m.remove(),750)};
+window.gfMatch=(name)=>{document.querySelector('.gf-match')?.remove();const o=document.createElement('div');o.className='gf-match';o.setAttribute('role','dialog');o.setAttribute('aria-label',"It's a match");
+const h=document.createElement('h2');h.textContent="It's a match!";const p=document.createElement('p');p.textContent=name?'You and '+name+' like each other.':'You like each other.';const b=document.createElement('button');b.type='button';b.textContent='Keep swiping';b.onclick=()=>o.remove();o.append(h,p,b);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const colors=['#fff','#ffc2d4','#ff5c8a','#ffd166','#ff8fab'];for(let n=0;n<90;n++){const c=document.createElement('i');c.textContent='\u2665';c.setAttribute('aria-hidden','true');c.style.cssText=`left:${Math.random()*100}%;color:${colors[n%colors.length]};font-size:${10+Math.random()*24}px;animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*1.5}s;--dx:${(Math.random()-.5)*160}px;--r:${(Math.random()-.5)*720}deg`;o.appendChild(c)}}
+document.body.appendChild(o);b.focus()};
+/* tappable choices instead of dropdowns on profile setup */
+if(document.querySelector('body.gf-setup')){document.querySelectorAll('#profile select').forEach(sel=>{const box=document.createElement('div');box.className='gf-choices';const paint=()=>{box.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===sel.value));b.disabled=sel.disabled})};
+[...sel.options].filter(x=>x.value).forEach(x=>{const b=document.createElement('button');b.type='button';b.dataset.v=x.value;b.textContent=x.textContent;b.onclick=()=>{sel.value=x.value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));paint()};box.appendChild(b)});
+sel.classList.add('gf-hidden-select');sel.tabIndex=-1;sel.after(box);paint();new MutationObserver(paint).observe(sel,{attributes:true});const step=sel.closest('.step');if(step)new MutationObserver(paint).observe(step,{attributes:true,attributeFilter:['hidden']});sel.addEventListener('change',paint)})}
