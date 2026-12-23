@@ -1,0 +1,12 @@
+/* shared header, footer and links for every page */
+body header.gf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100% - 32px,1080px);margin:0 auto;padding:14px 0;border-bottom:1px solid #343a35}
+body header.gf-top a{color:#f5edda;text-decoration:none}
+body header.gf-top .gf-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;margin:0}
+body header.gf-top .gf-brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;margin:0}
+body header.gf-top .gf-brand b{color:#e2555f}
+body header.gf-top nav{display:flex;gap:16px;margin:0 0 0 auto;width:auto;font-size:.95rem;white-space:nowrap}
+body footer.gf-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;width:min(100% - 32px,1080px);margin:32px auto 20px;padding-top:16px;border-top:1px solid #343a35;font-size:.9rem}
+body a{color:#9fe0b5}
+body footer a{color:#c9c7bb}
+body .gf-fine{font-size:.85rem;color:#b7b9b3}
+@media(max-width:360px){body header.gf-top nav{gap:10px;font-size:.85rem}}
