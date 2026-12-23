@@ -132,3 +132,4 @@ body .profile-swipe-zone .button.button.swipe-action{width:64px!important;height
 body .profile-swipe-zone .button.button.swipe-action:not(.swipe-accept){color:#c92a2a!important;font-size:1.9rem}
 body .profile-swipe-zone .button.button.swipe-accept{color:#1d8a53!important;font-size:0!important}
 body .swipe-accept::after{content:'\2713';font-size:2rem;font-weight:900}
+body header.gf-top .gf-brand img{border-radius:22%!important}
