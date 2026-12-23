@@ -18,3 +18,20 @@ document.body.appendChild(o);b.focus()};
 if(document.querySelector('body.gf-setup')){document.querySelectorAll('#profile select').forEach(sel=>{const box=document.createElement('div');box.className='gf-choices';const paint=()=>{box.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.v===sel.value));b.disabled=sel.disabled})};
 [...sel.options].filter(x=>x.value).forEach(x=>{const b=document.createElement('button');b.type='button';b.dataset.v=x.value;b.textContent=x.textContent;b.onclick=()=>{sel.value=x.value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));paint()};box.appendChild(b)});
 sel.classList.add('gf-hidden-select');sel.tabIndex=-1;sel.after(box);paint();new MutationObserver(paint).observe(sel,{attributes:true});const step=sel.closest('.step');if(step)new MutationObserver(paint).observe(step,{attributes:true,attributeFilter:['hidden']});sel.addEventListener('change',paint)})}
+
+/* full profile you can scroll, opened from a swipe card */
+window.gfProfile=(p,photos,like,pass)=>{const mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+const o=mk('div','gf-sheet'),scroll=mk('div','gf-sheet-scroll'),bar=mk('div','gf-sheet-bar'),back=document.activeElement;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',(p.name||'Member')+' profile');
+const close=()=>{o.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',esc);back&&back.focus&&back.focus()};const esc=e=>{if(e.key==='Escape')close()};
+const x=mk('button','gf-sheet-close','\u2193');x.type='button';x.setAttribute('aria-label','Close profile');x.onclick=close;
+const good=(photos||[]).filter(Boolean),photo=(u,i)=>{const m=mk('img','gf-sheet-photo');m.src=u;m.alt='Photo '+(i+1)+' of '+(p.name||'member');return m};
+scroll.append(good.length?photo(good[0],0):mk('div','gf-sheet-empty','No photos yet.'));
+scroll.append(mk('h2','',(p.name||'Member')+(p.age?', '+p.age:'')));
+const block=(title,body)=>{const b=mk('section','gf-sheet-block');b.append(mk('h3','',title),body);scroll.append(b)};
+if(p.bio)block('About me',mk('p','',p.bio));
+if(good[1])scroll.append(photo(good[1],1));
+if(p.gender)block('Gender',mk('p','',p.gender.charAt(0).toUpperCase()+p.gender.slice(1)));
+const wants=(Array.isArray(p.looking_for)?p.looking_for:[]).filter(v=>v!=='prefer_not_to_answer');if(wants.length){const t=mk('div','tags');wants.forEach(v=>t.append(mk('span','tag',v)));block('Looking for',t)}
+good.slice(2).forEach((u,i)=>scroll.append(photo(u,i+2)));
+[['\u2715','gf-no','Pass',pass],['\u2713','gf-yes','Like',like]].forEach(([t,c,l,fn])=>{const b=mk('button',c,t);b.type='button';b.setAttribute('aria-label',l);b.onclick=()=>{close();fn&&fn()};bar.append(b)});
+o.append(x,scroll,bar);document.body.appendChild(o);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',esc);x.focus()};
