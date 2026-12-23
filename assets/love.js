@@ -35,8 +35,8 @@ const wants=(Array.isArray(p.looking_for)?p.looking_for:[]).filter(v=>v!=='prefe
 good.slice(2).forEach((u,i)=>scroll.append(photo(u,i+2)));
 if(db&&p.user_id){const spot=mk('div'),safe=mk('button','gf-safety','Block or report');safe.type='button';safe.onclick=()=>gfSafety(db,p.user_id,p.name,()=>location.reload());scroll.append(spot,safe);
 db.from('profile_prompts').select('prompts').eq('user_id',p.user_id).maybeSingle().then(({data})=>{for(const[k,t]of GF_PROMPTS){const v=data?.prompts?.[k];if(typeof v==='string'&&v){const c=mk('section','gf-sheet-block');c.append(mk('h3','',t),mk('p','',v));spot.append(c)}}},()=>{})}
-[['\u2715','gf-no','Pass',pass],['\u2713','gf-yes','Like',like]].forEach(([t,c,l,fn])=>{const b=mk('button',c,t);b.type='button';b.setAttribute('aria-label',l);b.onclick=()=>{close();fn&&fn()};bar.append(b)});
-o.append(x,scroll,bar);document.body.appendChild(o);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',esc);x.focus()};
+(like?[['\u2715','gf-no','Pass',pass],['\u2713','gf-yes','Like',like]]:[]).forEach(([t,c,l,fn])=>{const b=mk('button',c,t);b.type='button';b.setAttribute('aria-label',l);b.onclick=()=>{close();fn&&fn()};bar.append(b)});
+o.append(x,scroll);if(like)o.append(bar);document.body.appendChild(o);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',esc);x.focus()};
 
 window.GF_PROMPTS=[['green_flag','My green flag is\u2026'],['perfect_date','A perfect first date is\u2026'],['looking_for_someone','I\u2019m looking for someone who\u2026'],['dealbreaker','My dealbreaker is\u2026'],['disagreements','How I handle disagreements\u2026']];
 /* block and report */
@@ -48,3 +48,7 @@ let sure=false;block.onclick=async()=>{if(!sure){sure=true;block.textContent='Ta
 no.onclick=()=>o.remove();box.append(mk('h2','','Block or report'),sel,note,rep,block,no,msg);o.append(box);document.body.appendChild(o);sel.focus()};
 /* rotating slogans */
 (()=>{const el=document.getElementById('gf-slogan');if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const list=['Know the flags before the first date.','Swipe smart. Date safe.','Where nice guys get noticed.'];let i=0;setInterval(()=>{i=(i+1)%list.length;el.textContent=list[i];el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],450)},3500)})();
+
+/* bottom tabs */
+(()=>{const path=location.pathname;if(!/^\/(browse|matches|profile|account)\//.test(path)||document.querySelector('.gf-tabs'))return;const nav=document.createElement('nav');nav.className='gf-tabs';nav.setAttribute('aria-label','App');
+[['/browse/','\u2665','Swipe'],['/matches/','\u2709\uFE0E','Matches'],['/profile/','\u25C9','Profile'],['/account/','\u2699\uFE0E','Account']].forEach(([h,i,t])=>{const a=document.createElement('a');a.href=h;if(path.startsWith(h))a.setAttribute('aria-current','page');const s=document.createElement('span');s.textContent=i;s.setAttribute('aria-hidden','true');a.append(s,t);nav.appendChild(a)});document.body.appendChild(nav);document.body.classList.add('gf-has-tabs')})();

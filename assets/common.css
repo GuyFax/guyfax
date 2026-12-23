@@ -178,3 +178,46 @@ html body .gf-safety.gf-safety,html body .gf-chat-top button#safety{background:t
 html body .nav button#skip#skip{background:transparent!important;color:#54434a!important;box-shadow:none!important;text-decoration:underline;border:0!important}
 html body .nav button#back#back{background:#e6dade!important;color:#1d1418!important}
 html body .nav button#back#back:disabled{opacity:.45}
+
+/* bottom tabs */
+body.gf-has-tabs{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+body.gf-has-tabs header.gf-top nav,body.gf-has-tabs footer.gf-foot a[href="/matches/"]{display:none}
+.gf-tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e6dade;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin:0!important;width:auto!important}
+body .gf-tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:700;text-decoration:none;color:#8d7b82!important;min-width:64px}
+.gf-tabs span{font-size:1.45rem;line-height:1}
+body .gf-tabs a[aria-current=page]{color:#a3294f!important}
+/* matches */
+body .gf-label{font-size:.95rem!important;color:#a3294f!important;margin:18px 0 10px}
+#new{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;flex-wrap:nowrap;align-items:flex-start}
+body a.gf-new{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#1d1418!important;font-size:.85rem;animation:gf-up .5s both}
+.gf-avatar{overflow:hidden}.gf-avatar img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.gf-avatar.big{width:76px;height:76px;font-size:1.6rem;border:3px solid #a3294f;box-sizing:border-box}
+.gf-avatar.small{width:40px;height:40px}.gf-avatar.huge{width:120px;height:120px;font-size:2.6rem;border:4px solid #a3294f}
+.gf-preview{display:flex;flex-direction:column;min-width:0;flex:1;margin:0!important}
+.gf-preview span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#6d5a61;font-size:.95rem;margin:0!important}
+.gf-row.unread .gf-preview span{color:#1d1418;font-weight:800}
+.gf-dot{width:11px;height:11px;border-radius:50%;background:#a3294f;flex:none}
+body a.gf-go{display:inline-block;background:#a3294f!important;color:#fff!important;padding:13px 24px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap}
+/* full screen chat */
+body.gf-chatting header.gf-top,body.gf-chatting footer.gf-foot,body.gf-chatting .gf-tabs{display:none!important}
+body.gf-chatting{padding:0!important;min-height:0}
+body.gf-chatting #chat-view{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;background:#fff;z-index:30;animation:gf-slide .35s both}
+body.gf-chatting .gf-chat-top{margin:0;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #e6dade}
+body .gf-chat-top a{font-size:2.4rem;line-height:1;text-decoration:none;width:40px}
+html body .gf-chat-top button#view{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent!important;color:#1d1418!important;border:0!important;padding:0;box-shadow:none!important}
+html body .gf-chat-top button#safety{width:40px;height:40px;padding:0;font-size:1.3rem;border-radius:50%!important}
+body.gf-chatting #log{flex:1;height:auto;border:0;border-radius:0}
+.gf-day,.gf-time{align-self:center;font-size:.75rem;color:#8d7b82;margin:6px 0}.gf-time.mine{align-self:flex-end;margin-top:-4px}
+body #log p.gf-msg{animation:gf-up .25s both}
+.gf-hello{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+#ideas{display:flex;gap:8px;overflow-x:auto;padding:0 12px 4px;flex:none}
+body #ideas button.gf-idea.gf-idea{background:#f7f3f4!important;color:#1d1418!important;border:1px solid #d9c9cf!important;white-space:nowrap;padding:9px 14px;font-weight:600}
+body.gf-chatting #send{margin:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+body #send input{border-radius:999px}
+html body #send button{width:48px;height:48px;flex:none;border-radius:50%!important;font-size:1.4rem;padding:0;background:#a3294f!important}
+body.gf-chatting #status{position:fixed;bottom:90px;left:16px;right:16px;text-align:center;z-index:35}
+/* keep the swipe buttons above the tabs */
+body.gf-has-tabs main>h1,body.gf-has-tabs main>#list-view>h1{font-size:1.5rem!important;margin:12px 0}
+body.gf-has-tabs main:has(>#filters)>p:not(#status){display:none}
+body.gf-has-tabs .deck-card .carousel,body.gf-has-tabs .deck-card .carousel-placeholder,body.gf-has-tabs .deck-card .carousel-slide,body.gf-has-tabs .deck-card .carousel img{height:36vh!important;min-height:0!important;max-height:36vh!important;aspect-ratio:auto!important}
+body.gf-has-tabs .deck-card a.view{display:none}
