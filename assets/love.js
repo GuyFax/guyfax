@@ -1,4 +1,4 @@
-/* floating hearts, tap bursts and scroll pop-ins */
+/* contact links: footers open the contact page, others go to support */document.querySelectorAll('a[href^="mailto:guyfaxofficial@gmail.com"]').forEach(a=>{if(a.closest('footer')){a.href='/contact/';return}a.href=a.href.replace('guyfaxofficial@gmail.com','support@guyfax.net');a.textContent=a.textContent.replace('guyfaxofficial@gmail.com','support@guyfax.net')});/* floating hearts, tap bursts and scroll pop-ins */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const add=(el)=>document.body.appendChild(el);
 if(!document.querySelector('.heart-layer')){const box=document.createElement('div');box.className='gf-hearts';box.setAttribute('aria-hidden','true');
@@ -43,7 +43,7 @@ window.GF_PROMPTS=[['green_flag','My green flag is\u2026'],['perfect_date','A pe
 window.gfSafety=(db,id,name,done)=>{const mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};const o=mk('div','gf-modal'),box=mk('div','gf-box');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Block or report');
 const sel=mk('select');sel.setAttribute('aria-label','Reason');['Fake profile','Harassment or threats','Inappropriate photos or messages','Scam or spam','May be under 18','Something else'].forEach(r=>sel.append(mk('option','',r)));const note=mk('textarea');note.maxLength=1000;note.placeholder='What happened? (optional)';note.setAttribute('aria-label','Details');const msg=mk('p','muted');msg.setAttribute('role','status');
 const rep=mk('button','','Send report'),block=mk('button','gf-danger','Block '+(name||'this person')),no=mk('button','secondary','Close');[rep,block,no].forEach(b=>b.type='button');
-rep.onclick=async()=>{rep.disabled=true;let ok=false;try{ok=!(await db.from('reports').insert({reported:id,reason:sel.value,details:note.value.trim()})).error}catch(_){}msg.textContent=ok?'Report sent. You can also block them.':'Could not send. Email guyfaxofficial@gmail.com.';rep.disabled=ok};
+rep.onclick=async()=>{rep.disabled=true;let ok=false;try{ok=!(await db.from('reports').insert({reported:id,reason:sel.value,details:note.value.trim()})).error}catch(_){}msg.textContent=ok?'Report sent. You can also block them.':'Could not send. Email support@guyfax.net.';rep.disabled=ok};
 let sure=false;block.onclick=async()=>{if(!sure){sure=true;block.textContent='Tap again to block';return}const{data}=await db.auth.getUser();const{error}=await db.from('blocks').insert({blocker:data?.user?.id,blocked:id});if(error&&error.code!=='23505'){msg.textContent='Could not block. Please try again.';return}o.remove();done&&done()};
 no.onclick=()=>o.remove();box.append(mk('h2','','Block or report'),sel,note,rep,block,no,msg);o.append(box);document.body.appendChild(o);sel.focus()};
 /* rotating slogans */
